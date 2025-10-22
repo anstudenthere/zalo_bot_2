@@ -1,0 +1,68 @@
+# File .env - Cấu hình cho Zalo Bot với RAG
+# Copy file này thành .env và thay đổi các giá trị
+
+# API Keys - QUAN TRỌNG: Thay đổi các giá trị này
+API_KEY=your-api-key-here
+SECRET_KEY=your-secret-key-for-jwt
+
+# Security
+ALLOW_ORIGINS=["*"]
+
+# App Configuration
+TITLE_APP=Zalo Bot RAG API
+VERSION_APP=v1
+
+# Database (MySQL) - Thay đổi theo database của bạn
+HOST=localhost
+USER=root
+PASSWORD=your-db-password
+DATABASE=zalo_bot_db
+
+# Zalo Bot Configuration - QUAN TRỌNG: Cấu hình từ Zalo Developer
+BOT_TOKEN=your-zalo-bot-token-here
+WEBHOOK_SECRET=your-webhook-secret-here
+PUBLIC_BASE_URL=https://your-domain.com
+
+# Google AI Configuration - Lấy từ Google AI Studio
+API_KEY_GOOGLE=your-google-ai-api-key-here
+GOOGLE_LLM=gemini-2.5-flash-lite
+
+# OpenAI Configuration (tùy chọn)
+KEY_API_GPT=your-openai-api-key-here
+OPENAI_LLM=gpt-4
+
+# RAG Configuration - Cấu hình chính cho RAG system
+LLM_NAME=gemini
+NUM_DOC=5
+VECTOR_STORE_PATH=vector_storage
+
+# 🔧 EMBEDDING MODELS CONFIGURATION - CHỈ DÙNG API-BASED MODELS
+# Chọn loại embedding model chính: openai (khuyến nghị) hoặc google (miễn phí)
+EMBEDDING_MODEL_NAME=openai
+
+# 🥇 OpenAI Embedding Model - KHUYẾN NGHỊ (Chất lượng cao, cần KEY_API_GPT)
+OPENAI_EMBEDDING_MODEL=text-embedding-ada-002
+
+# 🥈 Google Embedding Model - MIỄN PHÍ (Cần API_KEY_GOOGLE)
+GOOGLE_EMBEDDING_MODEL=models/embedding-001
+
+# ⚠️ Sentence Transformers Model - CHỈ DÙNG KHI TEST (Chậm, không khuyến nghị)
+SENTENCE_TRANSFORMERS_MODEL=all-MiniLM-L6-v2
+
+# 📄 TEXT SPLITTER CONFIGURATION - Cấu hình chia nhỏ documents
+# Kích thước mỗi chunk (ký tự)
+CHUNK_SIZE=1000
+# Số ký tự chồng lấp giữa các chunks
+CHUNK_OVERLAP=200
+
+# 🔍 FAISS CONFIGURATION - Cấu hình vector search
+# Số documents fetch trước khi lọc
+FAISS_FETCH_K=20
+
+# 💡 NOTES:
+# - sentence-transformers: Miễn phí, chạy offline, phù hợp test
+# - openai: Chất lượng cao, cần API key, có phí
+# - google: Tích hợp tốt với Gemini, cần API key
+# - CHUNK_SIZE nhỏ: Tìm kiếm chính xác hơn, nhiều chunks hơn
+# - CHUNK_SIZE lớn: Context nhiều hơn, ít chunks hơn
+# - FAISS_FETCH_K cao: Kết quả đa dạng hơn, chậm hơn

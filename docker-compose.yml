@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  api-base:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    image: hub.docker.duyvo26.xyz/api-base:latest
+    ports:
+      - "8000:8000"
+    restart: always
+    container_name: api-base-container
+    volumes:
+          - /root/api_base/utils:/_app_/utils

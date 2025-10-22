@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>FastAPI JWT + API Key Demo</title>
+</head>
+
+<body>
+  <h2>🔑 GUEST TOKEN</h2>
+  <button onclick="getGuestToken()">Lấy Token</button>
+  <p><strong>Token:</strong> <span id="token"></span></p>
+
+  <h2>🛡️ Gửi API với JWT</h2>
+  <input type="text" id="jwtData" placeholder="Dữ liệu JWT..." />
+  <button onclick="sendJwt()">Gửi với JWT</button>
+  <pre id="jwtResult"></pre>
+
+  <h2>🔐 Gửi API với API Key</h2>
+  <input type="text" id="apiKeyData" placeholder="Dữ liệu API Key..." />
+  <button onclick="sendApiKey()">Gửi với API Key</button>
+  <pre id="apiKeyResult"></pre>
+
+  <script>
+    let token = "";
+    const apiBase = "http://localhost:60074"; // chỉnh nếu version khác
+
+    async function getGuestToken() {
+
+      const res = await fetch(`${apiBase}/api/v1/auth/guest-token`);
+      const data = await res.json();
+      token = data.access_token;
+      document.getElementById("token").textContent = token;
+    }
+
+    async function sendJwt() {
+      console.log("token", token)
+
+      const formData = new FormData();
+      formData.append("base_data", document.getElementById("jwtData").value);
+
+      const res = await fetch(`${apiBase}/api/v1/base/base-url/`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: formData,
+      });
+
+      const result = await res.json();
+      document.getElementById("jwtResult").textContent = JSON.stringify(result, null, 2);
+    }
+
+    async function sendApiKey() {
+      const formData = new FormData();
+      formData.append("base_data", document.getElementById("apiKeyData").value);
+
+      const res = await fetch(`${apiBase}/api/v1/base/base-api/`, {
+        method: "POST",
+        headers: {
+          "x-api-key": "your-api-key", // nhớ thay bằng key thật
+        },
+        body: formData,
+      });
+
+      const result = await res.json();
+      document.getElementById("apiKeyResult").textContent = JSON.stringify(result, null, 2);
+    }
+  </script>
+</body>
+
+</html>

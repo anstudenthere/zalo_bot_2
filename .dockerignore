@@ -1,0 +1,138 @@
+# Bỏ qua files không cần thiết cho Docker build
+
+# Git files
+.git
+.gitignore
+.github/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environment
+.venv/
+venv/
+env/
+ENV/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Documentation và markdown files (trừ những file cần thiết)
+*.md
+README.md
+HUONG_DAN_*.md
+DOT_ENV_*.md
+FIX_*.md
+GIAI_THICH_*.md
+LUONG_XU_LY_*.md
+SUA_LOI_*.md
+THAY_DOI_*.md
+
+# Test files
+test/
+tests/
+*_test.py
+test_*.py
+
+# Environment và config files
+.env.example
+.env.local
+.env.development
+.env.test
+env_example.txt
+env_minimal_working.txt
+
+# Docker files (không cần copy chính nó)
+Dockerfile.dev
+docker-compose.yml
+docker-compose.*.yml
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Large files và dependencies có thể rebuild
+node_modules/
+*.tar.gz
+*.zip
+
+# Debug files
+debug_*.py
+trace_*.py
+verify_*.py
+
+# Railway specific
+railway.json.bak
+.railway/
+
+# Jupyter notebooks
+*.ipynb
+.ipynb_checkpoints/
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Large model files nếu có
+*.model
+*.bin
+*.safetensors
+
+# Chỉ giữ những files cần thiết:
+# - Source code (app/, chatbot/)
+# - requirements.txt
+# - run_api.py
+# - .env (sẽ được set qua Railway variables)
+# - vector_storage/ (nếu cần)
